@@ -1,0 +1,649 @@
+[
+ {
+  "id": "kartoffeln",
+  "name": "Kartoffeln",
+  "ru": "картофель",
+  "category": "Obst & Gemüse",
+  "unit": "g",
+  "packSize": 2500,
+  "price": 3.29,
+  "kcal": 77,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "zwiebeln",
+  "name": "Zwiebeln",
+  "ru": "лук",
+  "category": "Obst & Gemüse",
+  "unit": "g",
+  "packSize": 1000,
+  "price": 1.29,
+  "kcal": 40,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "karotten",
+  "name": "Karotten",
+  "ru": "морковь",
+  "category": "Obst & Gemüse",
+  "unit": "g",
+  "packSize": 1000,
+  "price": 1.19,
+  "kcal": 41,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "knoblauch",
+  "name": "Knoblauch",
+  "ru": "чеснок",
+  "category": "Obst & Gemüse",
+  "unit": "g",
+  "packSize": 50,
+  "price": 0.69,
+  "kcal": 140,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "weisskohl",
+  "name": "Weißkohl",
+  "ru": "белокочанная капуста",
+  "category": "Obst & Gemüse",
+  "unit": "g",
+  "packSize": 1000,
+  "price": 1.19,
+  "kcal": 25,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "zucchini",
+  "name": "Zucchini",
+  "ru": "цуккини",
+  "category": "Obst & Gemüse",
+  "unit": "g",
+  "packSize": 500,
+  "price": 1.29,
+  "kcal": 17,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "paprika",
+  "name": "Paprika rot",
+  "ru": "красный перец",
+  "category": "Obst & Gemüse",
+  "unit": "g",
+  "packSize": 500,
+  "price": 1.89,
+  "kcal": 30,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "gurke",
+  "name": "Salatgurke",
+  "ru": "огурец",
+  "category": "Obst & Gemüse",
+  "unit": "g",
+  "packSize": 400,
+  "price": 0.79,
+  "kcal": 12,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "tomaten",
+  "name": "Tomaten",
+  "ru": "помидоры",
+  "category": "Obst & Gemüse",
+  "unit": "g",
+  "packSize": 500,
+  "price": 1.49,
+  "kcal": 18,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "apfel",
+  "name": "Äpfel",
+  "ru": "яблоки",
+  "category": "Obst & Gemüse",
+  "unit": "g",
+  "packSize": 1000,
+  "price": 1.99,
+  "kcal": 52,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "banane",
+  "name": "Bananen",
+  "ru": "бананы",
+  "category": "Obst & Gemüse",
+  "unit": "g",
+  "packSize": 1000,
+  "price": 1.49,
+  "kcal": 90,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "brot",
+  "name": "Mischbrot",
+  "ru": "хлеб",
+  "category": "Brot & Backwaren",
+  "unit": "g",
+  "packSize": 500,
+  "price": 0.99,
+  "kcal": 240,
+  "diet": "vegan",
+  "allergens": [
+   "gluten"
+  ]
+ },
+ {
+  "id": "haehnchenbrust",
+  "name": "Hähnchenbrustfilet",
+  "ru": "куриное филе",
+  "category": "Fleisch & Fisch",
+  "unit": "g",
+  "packSize": 600,
+  "price": 6.79,
+  "kcal": 110,
+  "diet": "meat",
+  "allergens": []
+ },
+ {
+  "id": "hackfleisch",
+  "name": "Hackfleisch gemischt",
+  "ru": "фарш",
+  "category": "Fleisch & Fisch",
+  "unit": "g",
+  "packSize": 500,
+  "price": 4.99,
+  "kcal": 260,
+  "diet": "meat",
+  "allergens": []
+ },
+ {
+  "id": "eier",
+  "name": "Eier",
+  "ru": "яйца",
+  "category": "Milch & Eier",
+  "unit": "pcs",
+  "packSize": 10,
+  "price": 2.99,
+  "kcal": 85,
+  "diet": "vegetarian",
+  "allergens": [
+   "egg"
+  ]
+ },
+ {
+  "id": "magerquark",
+  "name": "Magerquark",
+  "ru": "обезжиренный творог",
+  "category": "Milch & Eier",
+  "unit": "g",
+  "packSize": 500,
+  "price": 1.19,
+  "kcal": 70,
+  "diet": "vegetarian",
+  "allergens": [
+   "lactose"
+  ]
+ },
+ {
+  "id": "milch",
+  "name": "Milch 1,5 %",
+  "ru": "молоко",
+  "category": "Milch & Eier",
+  "unit": "ml",
+  "packSize": 1000,
+  "price": 0.85,
+  "kcal": 47,
+  "diet": "vegetarian",
+  "allergens": [
+   "lactose"
+  ]
+ },
+ {
+  "id": "butter",
+  "name": "Butter",
+  "ru": "сливочное масло",
+  "category": "Milch & Eier",
+  "unit": "g",
+  "packSize": 250,
+  "price": 0.99,
+  "kcal": 740,
+  "diet": "vegetarian",
+  "allergens": [
+   "lactose"
+  ]
+ },
+ {
+  "id": "gouda",
+  "name": "Gouda",
+  "ru": "сыр гауда",
+  "category": "Milch & Eier",
+  "unit": "g",
+  "packSize": 250,
+  "price": 1.65,
+  "kcal": 360,
+  "diet": "vegetarian",
+  "allergens": [
+   "lactose"
+  ]
+ },
+ {
+  "id": "joghurt",
+  "name": "Naturjoghurt",
+  "ru": "натуральный йогурт",
+  "category": "Milch & Eier",
+  "unit": "g",
+  "packSize": 500,
+  "price": 0.79,
+  "kcal": 65,
+  "diet": "vegetarian",
+  "allergens": [
+   "lactose"
+  ]
+ },
+ {
+  "id": "sahne",
+  "name": "Schlagsahne",
+  "ru": "сливки",
+  "category": "Milch & Eier",
+  "unit": "ml",
+  "packSize": 200,
+  "price": 0.89,
+  "kcal": 300,
+  "diet": "vegetarian",
+  "allergens": [
+   "lactose"
+  ]
+ },
+ {
+  "id": "feta",
+  "name": "Feta",
+  "ru": "фета",
+  "category": "Milch & Eier",
+  "unit": "g",
+  "packSize": 250,
+  "price": 1.59,
+  "kcal": 260,
+  "diet": "vegetarian",
+  "allergens": [
+   "lactose"
+  ]
+ },
+ {
+  "id": "spinat_tk",
+  "name": "TK-Blattspinat",
+  "ru": "замороженный шпинат",
+  "category": "Tiefkühl",
+  "unit": "g",
+  "packSize": 750,
+  "price": 2.69,
+  "kcal": 22,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "erbsen_tk",
+  "name": "TK-Erbsen",
+  "ru": "замороженный горошек",
+  "category": "Tiefkühl",
+  "unit": "g",
+  "packSize": 1000,
+  "price": 2.39,
+  "kcal": 75,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "brokkoli_tk",
+  "name": "TK-Brokkoli",
+  "ru": "замороженная брокколи",
+  "category": "Tiefkühl",
+  "unit": "g",
+  "packSize": 750,
+  "price": 2.69,
+  "kcal": 34,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "fischstaebchen",
+  "name": "Fischstäbchen",
+  "ru": "рыбные палочки",
+  "category": "Tiefkühl",
+  "unit": "g",
+  "packSize": 450,
+  "price": 2.99,
+  "kcal": 190,
+  "diet": "fish",
+  "allergens": [
+   "gluten",
+   "fish"
+  ]
+ },
+ {
+  "id": "dosentomaten",
+  "name": "Dosentomaten stückig",
+  "ru": "томаты в банке",
+  "category": "Konserven",
+  "unit": "g",
+  "packSize": 500,
+  "price": 0.65,
+  "kcal": 20,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "tomatenmark",
+  "name": "Tomatenmark",
+  "ru": "томатная паста",
+  "category": "Konserven",
+  "unit": "g",
+  "packSize": 200,
+  "price": 0.89,
+  "kcal": 80,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "kichererbsen",
+  "name": "Kichererbsen (Dose)",
+  "ru": "нут консервированный",
+  "category": "Konserven",
+  "unit": "g",
+  "packSize": 400,
+  "price": 0.79,
+  "kcal": 110,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "kidneybohnen",
+  "name": "Kidneybohnen (Dose)",
+  "ru": "красная фасоль",
+  "category": "Konserven",
+  "unit": "g",
+  "packSize": 255,
+  "price": 0.69,
+  "kcal": 100,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "mais",
+  "name": "Mais (Dose)",
+  "ru": "кукуруза",
+  "category": "Konserven",
+  "unit": "g",
+  "packSize": 285,
+  "price": 0.89,
+  "kcal": 80,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "thunfisch",
+  "name": "Thunfisch in Wasser",
+  "ru": "тунец",
+  "category": "Konserven",
+  "unit": "g",
+  "packSize": 150,
+  "price": 1.29,
+  "kcal": 110,
+  "diet": "fish",
+  "allergens": [
+   "fish"
+  ]
+ },
+ {
+  "id": "kokosmilch",
+  "name": "Kokosmilch",
+  "ru": "кокосовое молоко",
+  "category": "Konserven",
+  "unit": "ml",
+  "packSize": 400,
+  "price": 1.19,
+  "kcal": 180,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "spaghetti",
+  "name": "Spaghetti",
+  "ru": "спагетти",
+  "category": "Trockenware",
+  "unit": "g",
+  "packSize": 500,
+  "price": 0.59,
+  "kcal": 350,
+  "diet": "vegan",
+  "allergens": [
+   "gluten"
+  ]
+ },
+ {
+  "id": "penne",
+  "name": "Penne",
+  "ru": "пенне",
+  "category": "Trockenware",
+  "unit": "g",
+  "packSize": 500,
+  "price": 0.59,
+  "kcal": 350,
+  "diet": "vegan",
+  "allergens": [
+   "gluten"
+  ]
+ },
+ {
+  "id": "reis",
+  "name": "Langkornreis",
+  "ru": "рис",
+  "category": "Trockenware",
+  "unit": "g",
+  "packSize": 1000,
+  "price": 1.39,
+  "kcal": 350,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "haferflocken",
+  "name": "Haferflocken",
+  "ru": "овсяные хлопья",
+  "category": "Trockenware",
+  "unit": "g",
+  "packSize": 500,
+  "price": 0.85,
+  "kcal": 370,
+  "diet": "vegan",
+  "allergens": [
+   "gluten"
+  ]
+ },
+ {
+  "id": "couscous",
+  "name": "Couscous",
+  "ru": "кускус",
+  "category": "Trockenware",
+  "unit": "g",
+  "packSize": 500,
+  "price": 1.49,
+  "kcal": 360,
+  "diet": "vegan",
+  "allergens": [
+   "gluten"
+  ]
+ },
+ {
+  "id": "rote_linsen",
+  "name": "Rote Linsen",
+  "ru": "красная чечевица",
+  "category": "Trockenware",
+  "unit": "g",
+  "packSize": 500,
+  "price": 1.45,
+  "kcal": 340,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "braune_linsen",
+  "name": "Braune Linsen",
+  "ru": "коричневая чечевица",
+  "category": "Trockenware",
+  "unit": "g",
+  "packSize": 500,
+  "price": 1.45,
+  "kcal": 340,
+  "diet": "vegan",
+  "allergens": []
+ },
+ {
+  "id": "erdnussbutter",
+  "name": "Erdnussbutter",
+  "ru": "арахисовая паста",
+  "category": "Trockenware",
+  "unit": "g",
+  "packSize": 340,
+  "price": 1.7,
+  "kcal": 600,
+  "diet": "vegan",
+  "allergens": [
+   "peanut"
+  ]
+ },
+ {
+  "id": "mehl",
+  "name": "Weizenmehl",
+  "ru": "мука",
+  "category": "Öl, Gewürze & Co.",
+  "unit": "g",
+  "packSize": 1000,
+  "price": 0.59,
+  "kcal": 350,
+  "diet": "vegan",
+  "allergens": [
+   "gluten"
+  ],
+  "staple": true
+ },
+ {
+  "id": "sonnenblumenoel",
+  "name": "Sonnenblumenöl",
+  "ru": "подсолнечное масло",
+  "category": "Öl, Gewürze & Co.",
+  "unit": "ml",
+  "packSize": 500,
+  "price": 1.45,
+  "kcal": 830,
+  "diet": "vegan",
+  "allergens": [],
+  "staple": true
+ },
+ {
+  "id": "olivenoel",
+  "name": "Olivenöl",
+  "ru": "оливковое масло",
+  "category": "Öl, Gewürze & Co.",
+  "unit": "ml",
+  "packSize": 500,
+  "price": 3.99,
+  "kcal": 830,
+  "diet": "vegan",
+  "allergens": [],
+  "staple": true
+ },
+ {
+  "id": "paprikapulver",
+  "name": "Paprikapulver",
+  "ru": "паприка молотая",
+  "category": "Öl, Gewürze & Co.",
+  "unit": "g",
+  "packSize": 50,
+  "price": 0.75,
+  "kcal": 280,
+  "diet": "vegan",
+  "allergens": [],
+  "staple": true
+ },
+ {
+  "id": "curry",
+  "name": "Currypulver",
+  "ru": "карри",
+  "category": "Öl, Gewürze & Co.",
+  "unit": "g",
+  "packSize": 60,
+  "price": 0.95,
+  "kcal": 300,
+  "diet": "vegan",
+  "allergens": [],
+  "staple": true
+ },
+ {
+  "id": "bruehwuerfel",
+  "name": "Gemüsebrühe-Würfel",
+  "ru": "бульонные кубики",
+  "category": "Öl, Gewürze & Co.",
+  "unit": "pcs",
+  "packSize": 12,
+  "price": 0.89,
+  "kcal": 10,
+  "diet": "vegan",
+  "allergens": [],
+  "staple": true
+ },
+ {
+  "id": "zucker",
+  "name": "Zucker",
+  "ru": "сахар",
+  "category": "Öl, Gewürze & Co.",
+  "unit": "g",
+  "packSize": 1000,
+  "price": 1.39,
+  "kcal": 400,
+  "diet": "vegan",
+  "allergens": [],
+  "staple": true
+ },
+ {
+  "id": "essig",
+  "name": "Essig",
+  "ru": "уксус",
+  "category": "Öl, Gewürze & Co.",
+  "unit": "ml",
+  "packSize": 500,
+  "price": 0.69,
+  "kcal": 5,
+  "diet": "vegan",
+  "allergens": [],
+  "staple": true
+ },
+ {
+  "id": "sojasauce",
+  "name": "Sojasauce",
+  "ru": "соевый соус",
+  "category": "Öl, Gewürze & Co.",
+  "unit": "ml",
+  "packSize": 250,
+  "price": 1.39,
+  "kcal": 60,
+  "diet": "vegan",
+  "allergens": [
+   "soy",
+   "gluten"
+  ],
+  "staple": true
+ }
+]

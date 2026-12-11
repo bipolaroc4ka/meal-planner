@@ -1,0 +1,22 @@
+{
+  "name": "meal-planner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Wochenkorb: меню на неделю с минимальной стоимостью корзины для немецких магазинов (CLI и сайт для GitHub Pages)",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "plan": "node src/cli.ts plan",
+    "compare": "node src/cli.ts compare",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/web.ts --bundle --format=iife --global-name=Wochenkorb --minify --target=es2020 --legal-comments=none --outfile=planner.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "esbuild": "^0.25.0"
+  }
+}

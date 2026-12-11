@@ -1,0 +1,1354 @@
+[
+ {
+  "id": "dal",
+  "name": "Дал из красной чечевицы с рисом",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 30,
+  "ing": [
+   [
+    "rote_linsen",
+    200
+   ],
+   [
+    "zwiebeln",
+    100
+   ],
+   [
+    "knoblauch",
+    5
+   ],
+   [
+    "kokosmilch",
+    200
+   ],
+   [
+    "curry",
+    5
+   ],
+   [
+    "tomatenmark",
+    20
+   ],
+   [
+    "reis",
+    150
+   ],
+   [
+    "sonnenblumenoel",
+    10
+   ]
+  ],
+  "how": "Лук и чеснок обжарить с карри и томатной пастой, добавить чечевицу, кокосовое молоко и 400 мл воды, варить 15-20 мин. Подать с рисом."
+ },
+ {
+  "id": "bolognese",
+  "name": "Спагетти болоньезе",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 35,
+  "ing": [
+   [
+    "spaghetti",
+    200
+   ],
+   [
+    "hackfleisch",
+    200
+   ],
+   [
+    "zwiebeln",
+    80
+   ],
+   [
+    "karotten",
+    80
+   ],
+   [
+    "dosentomaten",
+    400
+   ],
+   [
+    "tomatenmark",
+    20
+   ],
+   [
+    "olivenoel",
+    10
+   ]
+  ],
+  "how": "Обжарить фарш с луком и морковью, добавить томаты и пасту, тушить 20 мин. Подать со спагетти."
+ },
+ {
+  "id": "aglio",
+  "name": "Спагетти алио-олио",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 15,
+  "ing": [
+   [
+    "spaghetti",
+    200
+   ],
+   [
+    "knoblauch",
+    10
+   ],
+   [
+    "olivenoel",
+    40
+   ],
+   [
+    "paprikapulver",
+    2
+   ]
+  ],
+  "how": "Спагетти отварить. Чеснок слегка обжарить в масле, смешать с пастой, немного воды от варки."
+ },
+ {
+  "id": "pomodoro",
+  "name": "Пенне с томатным соусом",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 20,
+  "ing": [
+   [
+    "penne",
+    200
+   ],
+   [
+    "dosentomaten",
+    400
+   ],
+   [
+    "zwiebeln",
+    50
+   ],
+   [
+    "knoblauch",
+    5
+   ],
+   [
+    "olivenoel",
+    15
+   ]
+  ],
+  "how": "Лук и чеснок обжарить, добавить томаты, 10 мин тушить. Смешать с пенне."
+ },
+ {
+  "id": "kartoffelsuppe",
+  "name": "Картофельный суп",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 35,
+  "ing": [
+   [
+    "kartoffeln",
+    600
+   ],
+   [
+    "karotten",
+    150
+   ],
+   [
+    "zwiebeln",
+    100
+   ],
+   [
+    "bruehwuerfel",
+    2
+   ],
+   [
+    "butter",
+    10
+   ],
+   [
+    "brot",
+    150
+   ]
+  ],
+  "how": "Овощи нарезать, варить в бульоне 20 мин, часть пюрировать. Подать с хлебом."
+ },
+ {
+  "id": "linseneintopf",
+  "name": "Суп из коричневой чечевицы",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 40,
+  "ing": [
+   [
+    "braune_linsen",
+    200
+   ],
+   [
+    "kartoffeln",
+    300
+   ],
+   [
+    "karotten",
+    150
+   ],
+   [
+    "zwiebeln",
+    100
+   ],
+   [
+    "bruehwuerfel",
+    2
+   ],
+   [
+    "essig",
+    10
+   ],
+   [
+    "brot",
+    100
+   ]
+  ],
+  "how": "Всё сварить в бульоне 30 мин, в конце добавить уксус. Подать с хлебом."
+ },
+ {
+  "id": "reispfanne_ei",
+  "name": "Рис с овощами и яйцом",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 25,
+  "ing": [
+   [
+    "reis",
+    200
+   ],
+   [
+    "paprika",
+    150
+   ],
+   [
+    "zucchini",
+    200
+   ],
+   [
+    "zwiebeln",
+    80
+   ],
+   [
+    "sojasauce",
+    20
+   ],
+   [
+    "eier",
+    2
+   ],
+   [
+    "sonnenblumenoel",
+    15
+   ]
+  ],
+  "how": "Рис отварить. Овощи обжарить, добавить рис, соевый соус и яйца, перемешать."
+ },
+ {
+  "id": "bratkartoffeln",
+  "name": "Жареная картошка с яичницей",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 30,
+  "ing": [
+   [
+    "kartoffeln",
+    600
+   ],
+   [
+    "zwiebeln",
+    100
+   ],
+   [
+    "eier",
+    4
+   ],
+   [
+    "sonnenblumenoel",
+    20
+   ]
+  ],
+  "how": "Варёную картошку нарезать, обжарить с луком до корочки, сверху яичница."
+ },
+ {
+  "id": "kichererbsen_curry",
+  "name": "Карри из нута с рисом",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 25,
+  "ing": [
+   [
+    "kichererbsen",
+    400
+   ],
+   [
+    "kokosmilch",
+    200
+   ],
+   [
+    "dosentomaten",
+    200
+   ],
+   [
+    "zwiebeln",
+    100
+   ],
+   [
+    "knoblauch",
+    5
+   ],
+   [
+    "curry",
+    6
+   ],
+   [
+    "reis",
+    150
+   ]
+  ],
+  "how": "Лук и чеснок с карри обжарить, добавить нут, томаты и кокосовое молоко, 15 мин тушить."
+ },
+ {
+  "id": "chili_sin",
+  "name": "Чили без мяса",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 30,
+  "ing": [
+   [
+    "kidneybohnen",
+    255
+   ],
+   [
+    "mais",
+    285
+   ],
+   [
+    "dosentomaten",
+    400
+   ],
+   [
+    "paprika",
+    150
+   ],
+   [
+    "zwiebeln",
+    100
+   ],
+   [
+    "tomatenmark",
+    20
+   ],
+   [
+    "reis",
+    150
+   ],
+   [
+    "paprikapulver",
+    3
+   ]
+  ],
+  "how": "Овощи обжарить, добавить фасоль, кукурузу, томаты, 20 мин тушить. Подать с рисом."
+ },
+ {
+  "id": "chili_carne",
+  "name": "Чили кон карне",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 35,
+  "ing": [
+   [
+    "hackfleisch",
+    250
+   ],
+   [
+    "kidneybohnen",
+    255
+   ],
+   [
+    "dosentomaten",
+    400
+   ],
+   [
+    "zwiebeln",
+    100
+   ],
+   [
+    "paprikapulver",
+    3
+   ],
+   [
+    "reis",
+    150
+   ]
+  ],
+  "how": "Фарш обжарить с луком, добавить фасоль и томаты, 20 мин тушить. Подать с рисом."
+ },
+ {
+  "id": "haehnchen_reis",
+  "name": "Курица с рисом и овощами",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 30,
+  "ing": [
+   [
+    "haehnchenbrust",
+    300
+   ],
+   [
+    "reis",
+    150
+   ],
+   [
+    "paprika",
+    150
+   ],
+   [
+    "zwiebeln",
+    80
+   ],
+   [
+    "erbsen_tk",
+    150
+   ],
+   [
+    "sojasauce",
+    20
+   ],
+   [
+    "sonnenblumenoel",
+    15
+   ]
+  ],
+  "how": "Курицу нарезать и обжарить, добавить овощи и горошек, соевый соус. Подать с рисом."
+ },
+ {
+  "id": "haehnchen_curry",
+  "name": "Куриное карри с кокосовым молоком",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 30,
+  "ing": [
+   [
+    "haehnchenbrust",
+    300
+   ],
+   [
+    "kokosmilch",
+    200
+   ],
+   [
+    "curry",
+    6
+   ],
+   [
+    "zwiebeln",
+    100
+   ],
+   [
+    "karotten",
+    100
+   ],
+   [
+    "reis",
+    150
+   ]
+  ],
+  "how": "Курицу обжарить с луком и карри, добавить морковь и кокосовое молоко, 15 мин тушить. Подать с рисом."
+ },
+ {
+  "id": "spinat_ei",
+  "name": "Шпинат с яйцом и картофелем",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 30,
+  "ing": [
+   [
+    "spinat_tk",
+    450
+   ],
+   [
+    "kartoffeln",
+    500
+   ],
+   [
+    "eier",
+    4
+   ],
+   [
+    "zwiebeln",
+    50
+   ],
+   [
+    "butter",
+    10
+   ],
+   [
+    "knoblauch",
+    3
+   ]
+  ],
+  "how": "Картофель отварить. Шпинат потушить с луком и чесноком. Яйца пожарить, подать вместе."
+ },
+ {
+  "id": "omelett",
+  "name": "Омлет с овощами и сыром",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 15,
+  "ing": [
+   [
+    "eier",
+    4
+   ],
+   [
+    "paprika",
+    100
+   ],
+   [
+    "zwiebeln",
+    50
+   ],
+   [
+    "gouda",
+    50
+   ],
+   [
+    "brot",
+    150
+   ],
+   [
+    "sonnenblumenoel",
+    10
+   ]
+  ],
+  "how": "Овощи обжарить, залить взбитыми яйцами, посыпать сыром. Подать с хлебом."
+ },
+ {
+  "id": "thunfisch_pasta",
+  "name": "Паста с тунцом и томатами",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 20,
+  "ing": [
+   [
+    "penne",
+    200
+   ],
+   [
+    "thunfisch",
+    150
+   ],
+   [
+    "dosentomaten",
+    400
+   ],
+   [
+    "zwiebeln",
+    50
+   ],
+   [
+    "knoblauch",
+    3
+   ],
+   [
+    "olivenoel",
+    10
+   ]
+  ],
+  "how": "Соус из лука, чеснока и томатов 10 мин, добавить тунец, смешать с пастой."
+ },
+ {
+  "id": "kartoffelgratin",
+  "name": "Картофельный гратен с цуккини",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 50,
+  "ing": [
+   [
+    "kartoffeln",
+    600
+   ],
+   [
+    "sahne",
+    200
+   ],
+   [
+    "gouda",
+    100
+   ],
+   [
+    "zucchini",
+    200
+   ],
+   [
+    "knoblauch",
+    3
+   ],
+   [
+    "butter",
+    10
+   ]
+  ],
+  "how": "Слоями выложить картофель и цуккини, залить сливками с чесноком, посыпать сыром, 40 мин при 190 °C."
+ },
+ {
+  "id": "gemuesesuppe",
+  "name": "Овощной суп с капустой",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 35,
+  "ing": [
+   [
+    "karotten",
+    200
+   ],
+   [
+    "kartoffeln",
+    300
+   ],
+   [
+    "weisskohl",
+    200
+   ],
+   [
+    "zwiebeln",
+    80
+   ],
+   [
+    "bruehwuerfel",
+    2
+   ],
+   [
+    "tomatenmark",
+    20
+   ],
+   [
+    "brot",
+    150
+   ]
+  ],
+  "how": "Всё нарезать, варить в бульоне с томатной пастой 25 мин. Подать с хлебом."
+ },
+ {
+  "id": "weisskohl_hack",
+  "name": "Тушёная капуста с фаршем",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 35,
+  "ing": [
+   [
+    "weisskohl",
+    500
+   ],
+   [
+    "hackfleisch",
+    250
+   ],
+   [
+    "zwiebeln",
+    100
+   ],
+   [
+    "kartoffeln",
+    300
+   ],
+   [
+    "tomatenmark",
+    20
+   ],
+   [
+    "paprikapulver",
+    3
+   ]
+  ],
+  "how": "Фарш обжарить с луком, добавить капусту и томатную пасту, тушить 25 мин. Подать с картофелем."
+ },
+ {
+  "id": "fischstaebchen_pueree",
+  "name": "Рыбные палочки с пюре и горошком",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 30,
+  "ing": [
+   [
+    "fischstaebchen",
+    450
+   ],
+   [
+    "kartoffeln",
+    600
+   ],
+   [
+    "milch",
+    100
+   ],
+   [
+    "butter",
+    20
+   ],
+   [
+    "erbsen_tk",
+    150
+   ]
+  ],
+  "how": "Палочки запечь по инструкции. Картофель отварить и размять с молоком и маслом. Горошек разогреть."
+ },
+ {
+  "id": "couscous_salat",
+  "name": "Салат с кускусом и фетой",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 15,
+  "ing": [
+   [
+    "couscous",
+    150
+   ],
+   [
+    "gurke",
+    200
+   ],
+   [
+    "tomaten",
+    250
+   ],
+   [
+    "feta",
+    100
+   ],
+   [
+    "olivenoel",
+    20
+   ],
+   [
+    "essig",
+    10
+   ]
+  ],
+  "how": "Кускус залить кипятком на 5 мин. Овощи нарезать, смешать с фетой, маслом и уксусом."
+ },
+ {
+  "id": "gebratene_nudeln",
+  "name": "Жареная лапша с яйцом и овощами",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 20,
+  "ing": [
+   [
+    "spaghetti",
+    200
+   ],
+   [
+    "eier",
+    3
+   ],
+   [
+    "karotten",
+    100
+   ],
+   [
+    "weisskohl",
+    150
+   ],
+   [
+    "sojasauce",
+    30
+   ],
+   [
+    "zwiebeln",
+    50
+   ],
+   [
+    "sonnenblumenoel",
+    15
+   ]
+  ],
+  "how": "Спагетти отварить. Овощи обжарить, добавить лапшу, яйца и соевый соус."
+ },
+ {
+  "id": "shakshuka",
+  "name": "Шакшука с хлебом",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 25,
+  "ing": [
+   [
+    "eier",
+    4
+   ],
+   [
+    "dosentomaten",
+    400
+   ],
+   [
+    "paprika",
+    150
+   ],
+   [
+    "zwiebeln",
+    100
+   ],
+   [
+    "knoblauch",
+    5
+   ],
+   [
+    "paprikapulver",
+    3
+   ],
+   [
+    "brot",
+    150
+   ],
+   [
+    "sonnenblumenoel",
+    10
+   ]
+  ],
+  "how": "Овощи и специи потушить в томатах, сделать лунки, вбить яйца, накрыть на 8 мин."
+ },
+ {
+  "id": "spinat_pasta",
+  "name": "Паста со шпинатом и фетой",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 20,
+  "ing": [
+   [
+    "penne",
+    200
+   ],
+   [
+    "spinat_tk",
+    300
+   ],
+   [
+    "feta",
+    100
+   ],
+   [
+    "knoblauch",
+    5
+   ],
+   [
+    "olivenoel",
+    10
+   ]
+  ],
+  "how": "Шпинат потушить с чесноком, смешать с пастой, сверху крошёная фета."
+ },
+ {
+  "id": "brokkoli_auflauf",
+  "name": "Запеканка с брокколи и картофелем",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 45,
+  "ing": [
+   [
+    "brokkoli_tk",
+    600
+   ],
+   [
+    "kartoffeln",
+    500
+   ],
+   [
+    "sahne",
+    200
+   ],
+   [
+    "gouda",
+    100
+   ]
+  ],
+  "how": "Картофель и брокколи уложить в форму, залить сливками, посыпать сыром, 30 мин при 190 °C."
+ },
+ {
+  "id": "hack_auflauf",
+  "name": "Запеканка с фаршем и цуккини",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 50,
+  "ing": [
+   [
+    "hackfleisch",
+    250
+   ],
+   [
+    "kartoffeln",
+    600
+   ],
+   [
+    "zucchini",
+    200
+   ],
+   [
+    "sahne",
+    200
+   ],
+   [
+    "gouda",
+    100
+   ],
+   [
+    "zwiebeln",
+    50
+   ]
+  ],
+  "how": "Фарш обжарить с луком, слоями с картофелем и цуккини в форму, залить сливками, посыпать сыром, 40 мин."
+ },
+ {
+  "id": "kichererbsen_salat",
+  "name": "Салат из нута с фетой",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 15,
+  "ing": [
+   [
+    "kichererbsen",
+    400
+   ],
+   [
+    "gurke",
+    200
+   ],
+   [
+    "tomaten",
+    250
+   ],
+   [
+    "zwiebeln",
+    50
+   ],
+   [
+    "feta",
+    100
+   ],
+   [
+    "olivenoel",
+    20
+   ],
+   [
+    "essig",
+    10
+   ],
+   [
+    "brot",
+    100
+   ]
+  ],
+  "how": "Всё нарезать и смешать, заправить маслом и уксусом. Подать с хлебом."
+ },
+ {
+  "id": "erdnuss_nudeln",
+  "name": "Лапша с арахисовым соусом",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 20,
+  "ing": [
+   [
+    "spaghetti",
+    200
+   ],
+   [
+    "erdnussbutter",
+    60
+   ],
+   [
+    "sojasauce",
+    30
+   ],
+   [
+    "karotten",
+    100
+   ],
+   [
+    "gurke",
+    100
+   ],
+   [
+    "knoblauch",
+    3
+   ]
+  ],
+  "how": "Соус из арахисовой пасты, соевого соуса, чеснока и воды. Смешать с лапшой и сырыми овощами."
+ },
+ {
+  "id": "tomatensuppe",
+  "name": "Томатный суп с хлебом",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 25,
+  "ing": [
+   [
+    "dosentomaten",
+    800
+   ],
+   [
+    "zwiebeln",
+    100
+   ],
+   [
+    "bruehwuerfel",
+    1
+   ],
+   [
+    "brot",
+    150
+   ],
+   [
+    "sonnenblumenoel",
+    10
+   ]
+  ],
+  "how": "Лук обжарить, добавить томаты и бульон, 15 мин варить, пюрировать. Подать с хлебом."
+ },
+ {
+  "id": "linsen_kartoffel_pfanne",
+  "name": "Картофель с чечевицей и яйцом",
+  "meal": "main",
+  "servings": 2,
+  "minutes": 35,
+  "ing": [
+   [
+    "braune_linsen",
+    150
+   ],
+   [
+    "kartoffeln",
+    400
+   ],
+   [
+    "zwiebeln",
+    80
+   ],
+   [
+    "eier",
+    2
+   ],
+   [
+    "bruehwuerfel",
+    1
+   ],
+   [
+    "essig",
+    10
+   ],
+   [
+    "sonnenblumenoel",
+    10
+   ]
+  ],
+  "how": "Чечевицу отварить, картофель обжарить с луком, смешать, сверху яйцо."
+ },
+ {
+  "id": "haferbrei",
+  "name": "Овсяная каша с яблоком",
+  "meal": "breakfast",
+  "servings": 2,
+  "minutes": 10,
+  "ing": [
+   [
+    "haferflocken",
+    120
+   ],
+   [
+    "milch",
+    400
+   ],
+   [
+    "apfel",
+    200
+   ],
+   [
+    "zucker",
+    10
+   ]
+  ],
+  "how": "Хлопья сварить в молоке 5 мин, добавить нарезанное яблоко."
+ },
+ {
+  "id": "overnight_oats",
+  "name": "Овсянка с йогуртом и бананом",
+  "meal": "breakfast",
+  "servings": 2,
+  "minutes": 5,
+  "ing": [
+   [
+    "haferflocken",
+    100
+   ],
+   [
+    "joghurt",
+    250
+   ],
+   [
+    "banane",
+    200
+   ],
+   [
+    "milch",
+    100
+   ]
+  ],
+  "how": "Смешать на ночь, утром добавить банан."
+ },
+ {
+  "id": "quark_obst",
+  "name": "Творог с фруктами",
+  "meal": "breakfast",
+  "servings": 2,
+  "minutes": 5,
+  "ing": [
+   [
+    "magerquark",
+    400
+   ],
+   [
+    "apfel",
+    200
+   ],
+   [
+    "banane",
+    100
+   ],
+   [
+    "haferflocken",
+    40
+   ],
+   [
+    "zucker",
+    10
+   ]
+  ],
+  "how": "Творог смешать с нарезанными фруктами, сверху хлопья."
+ },
+ {
+  "id": "ruehrei_brot",
+  "name": "Яичница-болтунья с хлебом",
+  "meal": "breakfast",
+  "servings": 2,
+  "minutes": 10,
+  "ing": [
+   [
+    "eier",
+    4
+   ],
+   [
+    "brot",
+    150
+   ],
+   [
+    "butter",
+    10
+   ]
+  ],
+  "how": "Яйца взбить и пожарить на масле. Подать с хлебом."
+ },
+ {
+  "id": "joghurt_muesli",
+  "name": "Йогурт с овсянкой и яблоком",
+  "meal": "breakfast",
+  "servings": 2,
+  "minutes": 5,
+  "ing": [
+   [
+    "joghurt",
+    300
+   ],
+   [
+    "haferflocken",
+    60
+   ],
+   [
+    "apfel",
+    200
+   ]
+  ],
+  "how": "Яблоко натереть, смешать с йогуртом и хлопьями."
+ },
+ {
+  "id": "pfannkuchen",
+  "name": "Блины с яблоком",
+  "meal": "breakfast",
+  "servings": 2,
+  "minutes": 20,
+  "ing": [
+   [
+    "mehl",
+    200
+   ],
+   [
+    "eier",
+    2
+   ],
+   [
+    "milch",
+    400
+   ],
+   [
+    "zucker",
+    15
+   ],
+   [
+    "butter",
+    10
+   ],
+   [
+    "apfel",
+    200
+   ]
+  ],
+  "how": "Тесто из муки, яиц и молока, жарить блины, подать с тёртым яблоком."
+ },
+ {
+  "id": "toast_erdnuss",
+  "name": "Тосты с арахисовой пастой и бананом",
+  "meal": "breakfast",
+  "servings": 2,
+  "minutes": 5,
+  "ing": [
+   [
+    "brot",
+    150
+   ],
+   [
+    "erdnussbutter",
+    40
+   ],
+   [
+    "banane",
+    200
+   ]
+  ],
+  "how": "Хлеб подсушить, намазать арахисовой пастой, сверху ломтики банана."
+ },
+ {
+  "id": "reisbrei_kokos",
+  "name": "Рисовая каша на кокосовом молоке с яблоком",
+  "meal": "breakfast",
+  "servings": 2,
+  "minutes": 25,
+  "ing": [
+   [
+    "reis",
+    100
+   ],
+   [
+    "kokosmilch",
+    200
+   ],
+   [
+    "apfel",
+    200
+   ],
+   [
+    "zucker",
+    10
+   ]
+  ],
+  "how": "Рис варить в смеси кокосового молока и воды 20 мин, добавить яблоко и сахар."
+ },
+ {
+  "id": "ruehrei_gemuese",
+  "name": "Яичница с помидорами и перцем",
+  "meal": "breakfast",
+  "servings": 2,
+  "minutes": 10,
+  "ing": [
+   [
+    "eier",
+    4
+   ],
+   [
+    "paprika",
+    100
+   ],
+   [
+    "tomaten",
+    150
+   ],
+   [
+    "zwiebeln",
+    30
+   ],
+   [
+    "sonnenblumenoel",
+    10
+   ]
+  ],
+  "how": "Овощи слегка обжарить, залить взбитыми яйцами, довести до готовности."
+ },
+ {
+  "id": "fruchtsalat_kokos",
+  "name": "Фруктовый салат с кокосовым молоком",
+  "meal": "breakfast",
+  "servings": 2,
+  "minutes": 5,
+  "ing": [
+   [
+    "apfel",
+    200
+   ],
+   [
+    "banane",
+    200
+   ],
+   [
+    "kokosmilch",
+    100
+   ]
+  ],
+  "how": "Фрукты нарезать, залить кокосовым молоком."
+ },
+ {
+  "id": "fruehstuecks_kartoffeln",
+  "name": "Жареный картофель с луком",
+  "meal": "breakfast",
+  "servings": 2,
+  "minutes": 20,
+  "ing": [
+   [
+    "kartoffeln",
+    400
+   ],
+   [
+    "zwiebeln",
+    30
+   ],
+   [
+    "sonnenblumenoel",
+    15
+   ]
+  ],
+  "how": "Картофель нарезать кубиками, обжарить с луком до корочки."
+ },
+ {
+  "id": "eier_kartoffeln",
+  "name": "Яйца с картофелем и луком",
+  "meal": "breakfast",
+  "servings": 2,
+  "minutes": 20,
+  "ing": [
+   [
+    "eier",
+    4
+   ],
+   [
+    "kartoffeln",
+    300
+   ],
+   [
+    "zwiebeln",
+    30
+   ],
+   [
+    "sonnenblumenoel",
+    15
+   ]
+  ],
+  "how": "Картофель с луком обжарить, залить взбитыми яйцами."
+ }
+]

@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wochenkorb — меню на неделю по ценам Aldi Süd</title>
+<meta name="description" content="Планировщик меню на неделю для немецких магазинов: выбираете магазин, число людей и дни, а страница подбирает самые дешёвые блюда и выдаёт список покупок с ценами по упаковкам. Реальные цены Aldi Süd.">
+<meta name="color-scheme" content="light dark">
+<style>
+/* Раскладка: узкая колонка настроек слева, справа результат во вкладках. Список покупок оформлен как кассовый чек. */
+:root {
+  --bg: #F2F5EF;
+  --surface: #FFFFFF;
+  --surface-2: #E7ECE3;
+  --ink: #18221D;
+  --ink-2: #4F5E55;
+  --line: #D3DBCF;
+  --accent: #1D6A4D;
+  --on-accent: #FFFFFF;
+  --accent-soft: #DBEBE2;
+  --warn: #7F4A00;
+  --warn-bg: #FBEFD5;
+  --bad: #A8231B;
+  --bad-bg: #FBE4E1;
+  --paper: #FCFBF6;
+  --paper-ink: #25251F;
+  --paper-mute: #6B6A5E;
+  --paper-line: #BDB9A8;
+  --f-head: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111713; --surface: #19211D; --surface-2: #232D28; --ink: #E7EDE8; --ink-2: #A0ADA5;
+    --line: #2E3A34; --accent: #5CC49A; --on-accent: #0B1A12; --accent-soft: #1E3A2D;
+    --warn: #EBB454; --warn-bg: #352A12; --bad: #F4A29B; --bad-bg: #3A1D1A;
+    --paper: #24241F; --paper-ink: #E8E5D8; --paper-mute: #A19F90; --paper-line: #4A493F;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111713; --surface: #19211D; --surface-2: #232D28; --ink: #E7EDE8; --ink-2: #A0ADA5;
+  --line: #2E3A34; --accent: #5CC49A; --on-accent: #0B1A12; --accent-soft: #1E3A2D;
+  --warn: #EBB454; --warn-bg: #352A12; --bad: #F4A29B; --bad-bg: #3A1D1A;
+  --paper: #24241F; --paper-ink: #E8E5D8; --paper-mute: #A19F90; --paper-line: #4A493F;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 15px; line-height: 1.45;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.wrap {
+  max-width: 1280px; margin: 0 auto; padding-block: 20px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 20px; }
+.brand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; min-width: 0; }
+.brand h1 { font-family: var(--f-head); font-size: 28px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+.brand p { margin: 0; color: var(--ink-2); }
+.pricepill {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
+  padding: 5px 12px; font-size: 13px; color: var(--ink-2);
+}
+.pricepill b { color: var(--ink); font-weight: 600; }
+.pricepill.est { background: var(--warn-bg); border-color: transparent; color: var(--warn); }
+.pricepill.est b { color: var(--warn); }
+
+.layout { display: grid; grid-template-columns: minmax(300px, 350px) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 920px) { .layout { grid-template-columns: minmax(0, 1fr); } .results { order: -1; } }
+.jump { display: none; }
+@media (max-width: 920px) { .jump { display: inline-block; } }
+
+/* Настройки */
+.settings { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 18px; }
+@media (min-width: 921px) { .settings { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; } }
+.settings h2 { font-family: var(--f-head); font-size: 17px; margin: 0; }
+.field { display: grid; gap: 7px; min-width: 0; }
+.field > .lbl, .field > legend { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); padding: 0; }
+fieldset.field { border: 0; margin: 0; padding: 0; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.chip span {
+  display: inline-block; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); font-size: 14px; user-select: none;
+}
+.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chip.del span { background: var(--surface-2); border-color: transparent; padding-right: 8px; }
+.chip.del button { all: unset; cursor: pointer; margin-left: 6px; font-weight: 600; color: var(--ink-2); }
+.chip.del button:focus-visible { outline: 2px solid var(--accent); border-radius: 4px; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); width: max-content; }
+.stepper button { all: unset; cursor: pointer; width: 36px; height: 36px; display: grid; place-items: center; font-size: 18px; color: var(--ink-2); }
+.stepper button:hover { color: var(--accent); }
+.stepper button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; }
+.stepper output { min-width: 34px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+select, input[type="number"], input[type="text"] {
+  width: 100%; min-width: 0; height: 38px; padding: 0 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.suffix { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; color: var(--ink-2); font-size: 14px; }
+.addrow { display: grid; grid-template-columns: minmax(0, 1fr) 84px auto; gap: 6px; }
+.btn {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 0 14px; height: 38px;
+  font-weight: 500;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; height: 44px; font-size: 16px; }
+.btn.primary:hover { filter: brightness(1.06); color: var(--on-accent); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.hint { font-size: 13px; color: var(--ink-2); margin: 0; }
+.hint.warn { color: var(--warn); background: var(--warn-bg); padding: 6px 10px; border-radius: 8px; }
+details.pantry > summary { cursor: pointer; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+details.pantry[open] > summary { margin-bottom: 8px; }
+
+/* Результат */
+.results { min-width: 0; display: grid; gap: 16px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.stat { padding: 14px 18px; border-left: 1px solid var(--line); min-width: 0; }
+.stat:first-child { border-left: 0; }
+@media (max-width: 560px) { .stat { border-left: 0; } .stat:nth-child(even) { border-left: 1px solid var(--line); } .stat:nth-child(n+3) { border-top: 1px solid var(--line); } }
+.stat .k { font-size: 12px; color: var(--ink-2); }
+.stat .v { font-family: var(--f-head); font-size: 28px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.stat.main .v { color: var(--accent); font-size: 34px; }
+.stat .s { font-size: 12px; color: var(--ink-2); }
+.notes { display: grid; gap: 6px; }
+.note { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--warn-bg); color: var(--warn); font-size: 14px; }
+.note.bad { background: var(--bad-bg); color: var(--bad); }
+.note.stale { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tabs button {
+  all: unset; cursor: pointer; padding: 10px 16px; font-weight: 500; color: var(--ink-2);
+  border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap;
+}
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 6px; }
+
+.busy { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 20px; display: grid; gap: 12px; justify-items: start; }
+.busy .bar { width: min(320px, 100%); height: 4px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.busy .bar i { display: block; height: 100%; width: 35%; background: var(--accent); border-radius: 4px; animation: slide 1.1s ease-in-out infinite; }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+@media (prefers-reduced-motion: reduce) { .busy .bar i { animation: none; width: 100%; } }
+
+/* Меню по дням */
+.days { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.day { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.day h3 { font-family: var(--f-head); font-size: 17px; margin: 0; display: flex; justify-content: space-between; align-items: baseline; }
+.day h3 small { font-family: var(--f-body); font-weight: 400; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.meal { border-top: 1px solid var(--line); padding-top: 8px; min-width: 0; }
+.meal:first-of-type { border-top: 0; padding-top: 0; }
+.meal summary { list-style: none; cursor: pointer; display: grid; gap: 1px; }
+.meal summary::-webkit-details-marker { display: none; }
+.meal .mt { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.meal .rn { font-weight: 500; overflow-wrap: anywhere; }
+.meal .rm { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.meal summary:hover .rn { color: var(--accent); }
+.meal .det { margin-top: 8px; display: grid; gap: 8px; font-size: 14px; }
+.meal .det ul { margin: 0; padding-left: 18px; color: var(--ink-2); }
+.meal .det p { margin: 0; }
+.link { all: unset; cursor: pointer; color: var(--accent); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; width: max-content; }
+.link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Кассовый чек */
+.listhead { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.listhead .prog { color: var(--ink-2); font-size: 14px; }
+.receipt-wrap { max-width: 560px; }
+.receipt { background: var(--paper); color: var(--paper-ink); font-family: var(--f-mono); font-size: 13.5px; padding: 22px 20px 6px; border: 1px solid var(--paper-line); border-bottom: 0; border-radius: 4px 4px 0 0; }
+.receipt-teeth { height: 12px; background: linear-gradient(135deg, var(--paper) 25%, transparent 25%) -6px 0, linear-gradient(225deg, var(--paper) 25%, transparent 25%) -6px 0; background-size: 12px 12px; background-repeat: repeat-x; filter: drop-shadow(0 1px 0 var(--paper-line)); }
+.receipt .rh { text-align: center; display: grid; gap: 2px; padding-bottom: 12px; border-bottom: 1px dashed var(--paper-line); }
+.receipt .rh b { font-size: 18px; letter-spacing: 0.18em; font-weight: 500; }
+.receipt .rh span { color: var(--paper-mute); }
+.receipt h4 { margin: 16px 0 6px; font-weight: 500; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper-mute); }
+.it { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 0 8px; padding: 5px 0; align-items: start; }
+.it input { margin: 3px 0 0; width: 16px; height: 16px; accent-color: var(--accent); }
+.it .nm { min-width: 0; overflow-wrap: anywhere; }
+.it .nm small { display: block; color: var(--paper-mute); font-size: 12px; }
+.it .pr { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.it.done .nm, .it.done .pr { text-decoration: line-through; opacity: 0.5; }
+.receipt .sum { margin-top: 16px; padding-top: 10px; border-top: 1px dashed var(--paper-line); display: grid; gap: 2px; }
+.receipt .sum div { display: flex; justify-content: space-between; gap: 12px; }
+.receipt .sum .big { font-size: 20px; font-weight: 500; letter-spacing: 0.04em; padding-bottom: 14px; }
+.receipt .sum .mute { color: var(--paper-mute); font-size: 12.5px; }
+.copybox { width: 100%; min-height: 140px; font-family: var(--f-mono); font-size: 12.5px; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+
+/* Магазины */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 14px; }
+.panel h3 { font-family: var(--f-head); font-size: 18px; margin: 0; }
+.cmp { display: grid; gap: 8px; }
+.cmp .r { display: grid; grid-template-columns: 92px minmax(0, 1fr) 96px; gap: 12px; align-items: start; }
+.cmp .bar { height: 22px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
+.cmp .bar i { display: block; height: 100%; background: var(--accent); opacity: 0.35; border-radius: 5px; }
+.cmp .r.best .bar i { opacity: 1; }
+.cmp .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.cmp .d { font-size: 12px; color: var(--ink-2); font-weight: 400; display: block; }
+.cmp .n { font-weight: 500; }
+.cmp .n small { display: block; font-size: 11px; color: var(--ink-2); font-weight: 400; }
+@media (max-width: 480px) { .cmp .r { grid-template-columns: 78px minmax(0, 1fr) 84px; gap: 8px; } }
+
+/* Цены */
+.prow { display: grid; grid-template-columns: minmax(0, 1fr) 104px 44px; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.prow .pn { min-width: 0; overflow-wrap: anywhere; }
+.prow .pn small { display: block; color: var(--ink-2); font-size: 12px; }
+.prow input[type="text"] { text-align: right; font-variant-numeric: tabular-nums; }
+.prow.set { background: var(--accent-soft); margin-inline: -10px; padding-inline: 10px; border-radius: 8px; border-top-color: transparent; }
+.prow.na .pn { opacity: 0.55; text-decoration: line-through; }
+.prow.bad input { border-color: var(--bad); }
+.prow label.na { display: grid; place-items: center; }
+.prow label.na input { width: 18px; height: 18px; accent-color: var(--bad); }
+.src { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; margin-right: 6px; vertical-align: 1px; }
+.src.real { background: var(--accent-soft); color: var(--accent); }
+.src.est { background: var(--warn-bg); color: var(--warn); }
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); padding: 36px 24px; display: grid; gap: 14px; justify-items: start; }
+.empty h2 { margin: 0; font-family: var(--f-head); font-size: 22px; line-height: 1.25; }
+.empty p { margin: 0; color: var(--ink-2); max-width: 52ch; }
+.empty .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.busy h2 { margin: 0; font-family: var(--f-head); font-size: 20px; line-height: 1.3; }
+.stalebar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--warn-bg); color: var(--warn); font-size: 14px; }
+.stalebar[hidden] { display: none; }
+.stalebar span { flex: 1 1 240px; }
+.stalebar span small { display: block; opacity: 0.85; font-size: 12px; margin-top: 2px; }
+.outdated { opacity: 0.55; filter: grayscale(0.4); }
+.src.promo { background: var(--bad-bg); color: var(--bad); }
+.src.user { background: var(--ink); color: var(--bg); }
+.legend { font-size: 12px; color: var(--ink-2); margin: 0 0 10px; }
+.foot { margin: 28px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+.foot a { color: var(--accent); }
+.phead { display: grid; grid-template-columns: minmax(0, 1fr) 104px 44px; gap: 10px; font-size: 12px; color: var(--ink-2); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.phead span:nth-child(2) { text-align: right; }
+.cat { margin: 14px 0 0; font-family: var(--f-head); font-size: 14px; color: var(--accent); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toolbar input[type="text"] { max-width: 260px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>Wochenkorb</h1>
+      <p>Меню на неделю, которое обойдётся в магазине дешевле всего</p>
+    </div>
+    <span class="toolbar">
+      <button class="btn jump" id="jump" type="button">Настройки ↓</button>
+      <button class="pricepill est" id="pricepill" type="button" aria-label="Открыть вкладку с ценами"></button>
+    </span>
+  </header>
+
+  <div class="layout">
+    <form class="settings" id="settings" autocomplete="off" aria-label="Настройки меню">
+      <h2>Что готовим</h2>
+      <div class="field">
+        <button type="button" class="btn primary" id="go">Сгенерировать меню</button>
+        <p class="hint" id="eligible" aria-live="polite"></p>
+      </div>
+
+      <fieldset class="field"><legend>Магазин</legend><div class="chips" id="f-store"></div><p class="hint" id="store-note"></p></fieldset>
+
+      <div class="row2">
+        <div class="field"><span class="lbl" id="l-people">Людей</span>
+          <div class="stepper" role="group" aria-labelledby="l-people"><button type="button" data-step="people" data-d="-1" aria-label="Меньше людей">−</button><output id="o-people">1</output><button type="button" data-step="people" data-d="1" aria-label="Больше людей">+</button></div></div>
+        <div class="field"><span class="lbl" id="l-days">Дней</span>
+          <div class="stepper" role="group" aria-labelledby="l-days"><button type="button" data-step="days" data-d="-1" aria-label="Меньше дней">−</button><output id="o-days">7</output><button type="button" data-step="days" data-d="1" aria-label="Больше дней">+</button></div></div>
+      </div>
+
+      <div class="field"><label class="lbl" for="f-start">Первый день</label>
+        <select id="f-start"><option value="0">Понедельник</option><option value="1">Вторник</option><option value="2">Среда</option><option value="3">Четверг</option><option value="4">Пятница</option><option value="5">Суббота</option><option value="6">Воскресенье</option></select></div>
+
+      <fieldset class="field"><legend>Приёмы пищи</legend><div class="chips" id="f-meals"></div></fieldset>
+      <fieldset class="field"><legend>Питание</legend><div class="chips" id="f-diet"></div></fieldset>
+      <fieldset class="field"><legend>Без чего</legend><div class="chips" id="f-exclude"></div></fieldset>
+
+      <div class="row2">
+        <div class="field"><label class="lbl" for="f-maxmin">Время на блюдо</label>
+          <select id="f-maxmin"><option value="0">Любое</option><option value="20">до 20 мин</option><option value="30">до 30 мин</option><option value="45">до 45 мин</option></select></div>
+        <div class="field"><label class="lbl" for="f-repeat">Блюдо повторять</label>
+          <select id="f-repeat"><option value="1">не повторять</option><option value="2">до 2 раз</option><option value="3">до 3 раз</option><option value="4">до 4 раз</option></select></div>
+      </div>
+
+      <div class="row2">
+        <div class="field"><label class="lbl" for="f-kcal">Ккал в день</label><input type="number" id="f-kcal" min="1000" max="4000" step="50" inputmode="numeric"></div>
+        <div class="field"><label class="lbl" for="f-budget">Бюджет, €</label><input type="number" id="f-budget" min="0" step="1" inputmode="decimal" placeholder="без лимита"></div>
+      </div>
+      <p class="hint" style="margin-top:-8px">Ккал на одного человека. Меню старается набрать эту норму, а не просто выбрать самое дешёвое.</p>
+
+      <details class="pantry field" id="pantry-box">
+        <summary>Уже есть дома</summary>
+        <div class="field">
+          <div class="addrow">
+            <select id="p-prod" aria-label="Продукт"></select>
+            <input type="number" id="p-qty" min="1" step="1" inputmode="numeric" placeholder="кол-во" aria-label="Количество">
+            <button type="button" class="btn" id="p-add">Добавить</button>
+          </div>
+          <p class="hint" id="p-unit"></p>
+          <div class="chips" id="p-list"></div>
+        </div>
+      </details>
+
+      <div class="field" id="excl-box" hidden><span class="lbl">Не хочу эти блюда</span><div class="chips" id="excl-list"></div></div>
+
+    </form>
+
+    <section class="results" aria-live="polite">
+      <div id="out"></div>
+    </section>
+  </div>
+</div>
+
+<footer class="foot wrap" id="foot"></footer>
+
+<script src="planner.js"></script>
+<script>
+(() => {
+  "use strict";
+  const WK = window.Wochenkorb;
+  const INFO = WK.info();
+  const PRODUCTS = new Map(INFO.products.map((p) => [p.id, p]));
+  const STORES = INFO.stores;
+  const STORE = new Map(STORES.map((s) => [s.id, s]));
+  const RECIPES = new Map(INFO.recipes.map((r) => [r.id, r]));
+  const WEEKDAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+  const MEAL_LABEL = { breakfast: "Завтрак", lunch: "Обед", dinner: "Ужин" };
+  const CATEGORY_ORDER = ["Obst & Gemüse", "Brot & Backwaren", "Fleisch & Fisch", "Milch & Eier", "Tiefkühl", "Konserven", "Trockenware", "Öl, Gewürze & Co."];
+  const DIETS = [["any", "Всё"], ["pescetarian", "Рыба, без мяса"], ["vegetarian", "Без мяса и рыбы"], ["vegan", "Веганское"]];
+  const ALLERGENS = [["gluten", "Глютен"], ["lactose", "Лактоза"], ["egg", "Яйца"], ["fish", "Рыба"], ["peanut", "Арахис"], ["soy", "Соя"]];
+  const TABS = [["menu", "Меню"], ["list", "Покупки"], ["stores", "Магазины"], ["prices", "Цены"]];
+
+  const DEFAULTS = {
+    store: "aldi_nord", people: 1, days: 7, startDay: 0, meals: ["breakfast", "lunch", "dinner"], diet: "any",
+    exclude: [], maxMin: 0, maxRepeat: 2, minKcal: 1800, budget: "", pantry: {}, excluded: [],
+  };
+
+  // ---------- утилиты ----------
+  const $ = (id) => document.getElementById(id);
+  const h = (tag, props, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else if (["checked", "disabled", "selected", "value", "open", "hidden"].includes(k)) el[k] = v;
+      else el.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat(Infinity)) {
+      if (kid == null || kid === false) continue;
+      el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+    }
+    return el;
+  };
+  const fmtNum = (x, d = 2) => x.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const eur = (x) => fmtNum(x) + " €";
+  function qty(q, unit) {
+    const n = (x, d = 1) => x.toLocaleString("de-DE", { maximumFractionDigits: d });
+    if (unit === "pcs") return n(q, 0) + " шт.";
+    if (unit === "g") return q >= 1000 ? n(q / 1000, 2) + " кг" : n(q, 0) + " г";
+    return q >= 1000 ? n(q / 1000, 2) + " л" : n(q, 0) + " мл";
+  }
+  const kc = (x) => Math.round(x).toLocaleString("ru-RU");
+  const unitWord = (u) => (u === "g" ? "г" : u === "ml" ? "мл" : "шт.");
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const PRICES = INFO.prices || {}; // цены из каталога: store -> product -> запись + kind (promo | real | estimate)
+  const priceRec = (st, pid) => PRICES[st]?.[pid] || null;
+  // «Живая» цена из каталога: реальная или действующая акция (не оценка, не истёкшая акция).
+  const liveRec = (st, pid) => { const r = priceRec(st, pid); return r && (r.kind === "promo" || r.kind === "real") ? r : null; };
+  const priceCount = (st) => INFO.products.filter((p) => S.overrides[st]?.[p.id] !== undefined || liveRec(st, p.id)).length;
+  const dmy = (iso) => iso.split("-").reverse().join(".");
+  const catalogDate = (st) => Object.values(PRICES[st] || {}).filter((r) => r.kind !== "estimate").map((r) => r.retrievedAt).sort().pop() || "";
+  const storesWithPrices = () => STORES.filter((x) => Object.values(PRICES[x.id] || {}).some((r) => r.kind === "promo" || r.kind === "real"));
+  const baseCents = (storeId, pid) => Math.round(PRODUCTS.get(pid).price * STORE.get(storeId).priceFactor * 100) / 100;
+
+  // ---------- состояние и хранение ----------
+  let S = { settings: structuredClone(DEFAULTS), overrides: {}, unavailable: {}, checked: {}, priceStore: "aldi_nord" };
+  let tab = "menu";
+  let planned = null;      // { plan, sig }
+  let planError = "";
+  let busy = false;
+
+  function sanitize(raw) {
+    const out = { settings: structuredClone(DEFAULTS), overrides: {}, unavailable: {}, checked: {}, priceStore: "aldi_nord" };
+    if (!raw || typeof raw !== "object") return out;
+    const s = raw.settings || {};
+    const o = out.settings;
+    if (STORE.has(s.store)) o.store = s.store;
+    if (Number.isFinite(s.people)) o.people = clamp(Math.round(s.people), 1, 12);
+    if (Number.isFinite(s.days)) o.days = clamp(Math.round(s.days), 1, 14);
+    if (Number.isFinite(s.startDay)) o.startDay = clamp(Math.round(s.startDay), 0, 6);
+    if (Array.isArray(s.meals)) o.meals = s.meals.filter((m) => MEAL_LABEL[m]);
+    if (DIETS.some((d) => d[0] === s.diet)) o.diet = s.diet;
+    if (Array.isArray(s.exclude)) o.exclude = s.exclude.filter((a) => ALLERGENS.some((x) => x[0] === a));
+    if ([0, 20, 30, 45].includes(s.maxMin)) o.maxMin = s.maxMin;
+    if (Number.isFinite(s.maxRepeat)) o.maxRepeat = clamp(Math.round(s.maxRepeat), 1, 4);
+    if (Number.isFinite(s.minKcal)) o.minKcal = clamp(Math.round(s.minKcal), 1000, 4000);
+    if (s.budget === "" || Number.isFinite(s.budget)) o.budget = s.budget;
+    if (s.pantry && typeof s.pantry === "object") for (const [k, v] of Object.entries(s.pantry)) if (PRODUCTS.has(k) && v > 0) o.pantry[k] = Number(v);
+    if (Array.isArray(s.excluded)) o.excluded = s.excluded.filter((id) => RECIPES.has(id));
+    for (const [st, byP] of Object.entries(raw.overrides || {})) {
+      if (!STORE.has(st)) continue;
+      for (const [pid, v] of Object.entries(byP || {})) if (PRODUCTS.has(pid) && v > 0) (out.overrides[st] ??= {})[pid] = Number(v);
+    }
+    for (const [st, ids] of Object.entries(raw.unavailable || {})) {
+      if (STORE.has(st) && Array.isArray(ids)) out.unavailable[st] = ids.filter((id) => PRODUCTS.has(id));
+    }
+    for (const [k, v] of Object.entries(raw.checked || {})) if (PRODUCTS.has(k) && v) out.checked[k] = true;
+    if (STORE.has(raw.priceStore)) out.priceStore = raw.priceStore;
+    return out;
+  }
+
+  const LS_KEY = "wochenkorb:v1";
+  const Store = {
+    timer: 0,
+    readLocal() { try { const t = localStorage.getItem(LS_KEY); return t ? JSON.parse(t) : null; } catch { return null; } },
+    writeLocal(json) { try { localStorage.setItem(LS_KEY, json); } catch { /* хранилище недоступно */ } },
+    save() {
+      clearTimeout(this.timer);
+      this.timer = setTimeout(() => this.flush(), 700);
+    },
+    async flush() {
+      const json = JSON.stringify(S);
+      this.writeLocal(json);
+    },
+  };
+
+  // ---------- расчёт: Web Worker с запасным вариантом в основном потоке ----------
+  const Calc = {
+    worker: null, src: null, pending: new Map(), seq: 0, workerFailed: false,
+    async source() {
+      if (this.src) return this.src;
+      this.src = fetch("planner.js").then((r) => r.text());
+      return this.src;
+    },
+    async start() {
+      if (this.workerFailed || typeof Worker === "undefined") return null;
+      try {
+        const url = URL.createObjectURL(new Blob([await this.source()], { type: "text/javascript" }));
+        const w = new Worker(url);
+        w.onmessage = (e) => {
+          const p = this.pending.get(e.data.id);
+          if (!p) return;
+          this.pending.delete(e.data.id);
+          e.data.ok ? p.resolve(e.data.result) : p.reject(new Error(e.data.error));
+        };
+        w.onerror = () => { this.workerFailed = true; this.cancelAll(); };
+        return w;
+      } catch { this.workerFailed = true; return null; }
+    },
+    cancelAll() {
+      for (const p of this.pending.values()) p.reject(Object.assign(new Error("cancelled"), { cancelled: true }));
+      this.pending.clear();
+    },
+    async run(kind, opts, { replace = false } = {}) {
+      if (replace && this.worker) { this.worker.terminate(); this.worker = null; this.cancelAll(); }
+      if (!this.worker && !this.workerFailed) this.worker = await this.start();
+      const id = ++this.seq;
+      const payload = { id, kind, opts, overrides: S.overrides, unavailable: S.unavailable };
+      if (this.worker) {
+        return new Promise((resolve, reject) => { this.pending.set(id, { resolve, reject }); this.worker.postMessage(payload); });
+      }
+      // Без воркера считаем в основном потоке: интерфейс на пару секунд замирает.
+      await new Promise((r) => setTimeout(r, 30));
+      return kind === "counts" ? WK.eligibleCounts(opts, S.overrides, S.unavailable) : WK.plan(opts, S.overrides, S.unavailable);
+    },
+  };
+
+  function buildOpts(s = S.settings, store = s.store) {
+    const budget = s.budget !== "" && Number(s.budget) > 0 ? Number(s.budget) : undefined;
+    return {
+      store, people: s.people, days: s.days, startDay: s.startDay, meals: s.meals, diet: s.diet,
+      excludeAllergens: s.exclude, excludeRecipes: s.excluded, maxMinutes: s.maxMin || undefined,
+      maxRepeat: s.maxRepeat, minKcal: s.minKcal, budget, pantry: s.pantry, seed: 1, restarts: 8,
+    };
+  }
+  const signature = () => JSON.stringify([buildOpts(), S.overrides[S.settings.store] || {}, S.unavailable[S.settings.store] || []]);
+
+  // ---------- форма настроек ----------
+  function chip(type, name, value, label, checked, onchange) {
+    const input = h("input", { type, name, value, checked, onchange });
+    return h("label", { class: "chip" }, input, h("span", { text: label }));
+  }
+
+  function buildSettings() {
+    $("f-store").replaceChildren(...STORES.map((s) => chip("radio", "store", s.id, s.name, false, () => { S.settings.store = s.id; changed(); })));
+    $("f-meals").replaceChildren(...Object.entries(MEAL_LABEL).map(([id, l]) => chip("checkbox", "meal", id, l, false, (e) => {
+      const set = new Set(S.settings.meals); e.target.checked ? set.add(id) : set.delete(id);
+      S.settings.meals = ["breakfast", "lunch", "dinner"].filter((m) => set.has(m)); changed();
+    })));
+    $("f-diet").replaceChildren(...DIETS.map(([id, l]) => chip("radio", "diet", id, l, false, () => { S.settings.diet = id; changed(); })));
+    $("f-exclude").replaceChildren(...ALLERGENS.map(([id, l]) => chip("checkbox", "excl", id, l, false, (e) => {
+      const set = new Set(S.settings.exclude); e.target.checked ? set.add(id) : set.delete(id);
+      S.settings.exclude = [...set]; changed();
+    })));
+    $("p-prod").replaceChildren(...INFO.products.map((p) => h("option", { value: p.id, text: p.name + " (" + p.ru + ")" })));
+
+    document.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.step; const lim = k === "people" ? [1, 12] : [1, 14];
+      S.settings[k] = clamp(S.settings[k] + Number(b.dataset.d), lim[0], lim[1]); changed();
+    }));
+    $("f-start").addEventListener("change", (e) => { S.settings.startDay = Number(e.target.value); changed(); });
+    $("f-maxmin").addEventListener("change", (e) => { S.settings.maxMin = Number(e.target.value); changed(); });
+    $("f-repeat").addEventListener("change", (e) => { S.settings.maxRepeat = Number(e.target.value); changed(); });
+    $("f-kcal").addEventListener("change", (e) => { S.settings.minKcal = clamp(Math.round(Number(e.target.value)) || 1800, 1000, 4000); changed(); });
+    $("f-budget").addEventListener("change", (e) => { const v = Number(String(e.target.value).replace(",", ".")); S.settings.budget = v > 0 ? v : ""; changed(); });
+    $("p-prod").addEventListener("change", syncPantryUnit);
+    $("p-add").addEventListener("click", () => {
+      const id = $("p-prod").value; const q = Number($("p-qty").value);
+      if (!id || !(q > 0)) return;
+      S.settings.pantry[id] = q; $("p-qty").value = ""; changed();
+    });
+    // Меню строится только по явному нажатию кнопки. Enter в поле формы ничего не запускает.
+    $("settings").addEventListener("submit", (e) => e.preventDefault());
+    $("go").addEventListener("click", () => runPlan({ scroll: true }));
+  }
+
+  function syncPantryUnit() {
+    const p = PRODUCTS.get($("p-prod").value);
+    $("p-unit").textContent = p ? "Количество в " + unitWord(p.unit) + (p.packSize ? ", упаковка " + qty(p.packSize, p.unit) : "") : "";
+  }
+
+  function syncSettings() {
+    const s = S.settings;
+    document.querySelectorAll('#f-store input').forEach((i) => (i.checked = i.value === s.store));
+    $("store-note").textContent = STORE.get(s.store).note || "Для Вупперталя подходит Aldi Nord. Aldi Süd — другая сеть (юг Германии), в списке только как источник реальных цен.";
+    document.querySelectorAll('#f-meals input').forEach((i) => (i.checked = s.meals.includes(i.value)));
+    document.querySelectorAll('#f-diet input').forEach((i) => (i.checked = i.value === s.diet));
+    document.querySelectorAll('#f-exclude input').forEach((i) => (i.checked = s.exclude.includes(i.value)));
+    $("o-people").textContent = s.people; $("o-days").textContent = s.days;
+    $("f-start").value = s.startDay; $("f-maxmin").value = s.maxMin; $("f-repeat").value = s.maxRepeat;
+    $("f-kcal").value = s.minKcal; $("f-budget").value = s.budget;
+    syncPantryUnit();
+    $("p-list").replaceChildren(...Object.entries(s.pantry).map(([id, q]) => h("span", { class: "chip del" },
+      h("span", {}, PRODUCTS.get(id).ru + " " + qty(q, PRODUCTS.get(id).unit),
+        h("button", { type: "button", "aria-label": "Убрать " + PRODUCTS.get(id).ru, text: "×", onclick: () => { delete S.settings.pantry[id]; changed(); } })))));
+    if (Object.keys(s.pantry).length) $("pantry-box").open = true;
+    $("excl-box").hidden = s.excluded.length === 0;
+    $("excl-list").replaceChildren(...s.excluded.map((id) => h("span", { class: "chip del" },
+      h("span", {}, RECIPES.get(id).name,
+        h("button", { type: "button", "aria-label": "Вернуть блюдо " + RECIPES.get(id).name, text: "×", onclick: () => { S.settings.excluded = S.settings.excluded.filter((x) => x !== id); changed(); } })))));
+    $("go").disabled = s.meals.length === 0 || busy;
+    $("go").textContent = busy ? "Генерируем…" : planned ? "Пересчитать меню" : "Сгенерировать меню";
+  }
+
+  let countsTimer = 0;
+  function refreshCounts() {
+    clearTimeout(countsTimer);
+    countsTimer = setTimeout(() => {
+      const el = $("eligible");
+      if (!S.settings.meals.length) { el.className = "hint warn"; el.textContent = "Выберите хотя бы один приём пищи."; return; }
+      let c;
+      try { c = WK.eligibleCounts(buildOpts(), S.overrides, S.unavailable); } catch { return; }
+      const slots = S.settings.days;
+      const needB = S.settings.meals.includes("breakfast") ? slots : 0;
+      const needM = slots * S.settings.meals.filter((m) => m !== "breakfast").length;
+      const tooFew = (c.breakfast * S.settings.maxRepeat < needB) || (c.main * S.settings.maxRepeat < needM);
+      el.className = tooFew ? "hint warn" : "hint";
+      el.textContent = "Подходит рецептов: завтраки " + c.breakfast + ", обеды и ужины " + c.main + "." +
+        (tooFew ? " Для такого плана этого мало. Ослабьте ограничения или разрешите больше повторов." : "");
+    }, 120);
+  }
+
+  // Если после генерации что-то изменилось, старое меню остаётся на экране, но помечается как устаревшее.
+  function updateStale() {
+    if (!planned) return;
+    const stale = planned.sig !== signature();
+    const el = $("stale"); if (el) el.hidden = !stale;
+    const body = $("plan-body"); if (body) body.classList.toggle("outdated", stale);
+    $("go").textContent = busy ? "Генерируем…" : "Пересчитать меню";
+  }
+  // Правка цены не перерисовывает вкладку, иначе при переходе Tab между полями пропадает фокус.
+  function changedLight() { refreshCounts(); renderPricePill(); Store.save(); updateStale(); }
+
+  function changed() {
+    syncSettings(); refreshCounts(); renderPricePill(); Store.save(); renderResults();
+  }
+
+  // ---------- запуск расчёта ----------
+  async function runPlan({ scroll = false } = {}) {
+    if (!S.settings.meals.length || busy) return;
+    busy = true; planError = ""; syncSettings(); renderResults();
+    const sig = signature();
+    try {
+      const plan = await Calc.run("plan", buildOpts(), { replace: true });
+      planned = { plan, sig };
+    } catch (e) {
+      if (e.cancelled) return;
+      planned = null; planError = e.message || "Не удалось собрать меню";
+    }
+    busy = false; syncSettings(); renderResults();
+    if (scroll && window.matchMedia("(max-width: 920px)").matches) $("out").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ---------- вывод ----------
+  function renderPricePill() {
+    const st = S.settings.store;
+    const n = priceCount(st);
+    const d = catalogDate(st);
+    const pill = $("pricepill");
+    pill.className = "pricepill" + (n === 0 ? " est" : "");
+    pill.replaceChildren(n === 0 ? "Цены ориентировочные. " : "", h("b", { text: STORE.get(st).name }),
+      ": реальных цен " + n + " из " + INFO.products.length + (d && n ? " · на " + dmy(d) : ""));
+  }
+
+  function renderFooter() {
+    const withP = storesWithPrices();
+    const names = withP.map((x) => x.name).join(", ");
+    $("foot").replaceChildren(
+      h("p", { text: withP.length
+        ? "Реальные цены сейчас есть только у: " + names + " (официальный каталог магазина, получены " + withP.map((x) => dmy(catalogDate(x.id))).join(", ") + "). Акции действуют до указанной даты, потом расчёт сам возвращается к оценке. У остальных магазинов, в том числе у Aldi Nord, цены оценочные: они помечены «оценка» и не выдаются за реальные."
+        : "Все цены оценочные." }),
+      h("p", { text: "Aldi Nord и Aldi Süd — разные сети с разными каталогами, цены одной на другую не переносятся. Рецепты примерные, это не диетологическая рекомендация. Всё считается в вашем браузере, данные никуда не отправляются; настройки и правки цен хранятся только в этом браузере." }));
+  }
+
+  function emptyState() {
+    return h("div", { class: "empty" },
+      h("h2", { text: "Меню ещё не составлено" }),
+      h("p", { text: "Настройте параметры питания и нажмите кнопку, чтобы составить меню на неделю." }),
+      h("div", { class: "actions" },
+        h("button", { type: "button", class: "btn primary", text: "Сгенерировать меню", disabled: S.settings.meals.length === 0, onclick: () => runPlan({ scroll: true }) }),
+        h("button", { type: "button", class: "btn", text: "Настроить параметры", onclick: () => $("settings").scrollIntoView({ behavior: "smooth", block: "start" }) })),
+      h("p", { class: "hint", text: "Расчёт запускается только по кнопке: можно спокойно менять настройки, цены и список «уже есть дома»." }));
+  }
+
+  // Состояния: 1) ожидание (меню нет), 2) генерация, 3) результат.
+  function renderResults() {
+    const out = $("out");
+    if (busy) {
+      out.replaceChildren(h("div", { class: "busy" }, h("h2", { text: "Подбираем блюда, рассчитываем продукты и ищем наиболее выгодную комбинацию…" }),
+        h("div", { class: "bar" }, h("i")), h("span", { class: "hint", text: "Обычно это пара секунд." })));
+      return;
+    }
+    const parts = [];
+    if (planError) parts.push(h("p", { class: "note bad", text: planError }));
+    const tabs = h("div", { class: "tabs", role: "tablist" }, TABS.map(([id, label]) =>
+      h("button", { role: "tab", type: "button", id: "tab-" + id, "aria-selected": String(tab === id), onclick: () => setTab(id), text: label })));
+    if (planned) {
+      const { plan } = planned;
+      const stale = planned.sig !== signature();
+      parts.push(h("p", { class: "stalebar", id: "stale", hidden: !stale },
+        h("span", {}, "Настройки изменены. Пересчитайте меню, чтобы применить изменения.", h("small", { text: "Ниже показано меню, составленное по предыдущим настройкам." })),
+        h("button", { type: "button", class: "btn primary", text: "Пересчитать меню", onclick: () => runPlan({ scroll: true }) })));
+      const body = [renderSummary(plan), tabs, tab === "menu" ? renderMenu(plan) : tab === "list" ? renderList(plan) : tab === "stores" ? renderStores() : renderPrices()];
+      parts.push(h("div", { id: "plan-body", class: stale ? "outdated" : "" }, ...body));
+    } else {
+      parts.push(tabs);
+      parts.push(tab === "prices" ? renderPrices() : emptyState());
+    }
+    out.replaceChildren(...parts);
+  }
+
+  function setTab(id) {
+    tab = id; try { history.replaceState(null, "", "#" + id); } catch { /* ignore */ }
+    renderResults();
+  }
+
+  function renderSummary(plan) {
+    const o = plan.options;
+    const stat = (k, v, s, cls) => h("div", { class: "stat " + (cls || "") }, h("div", { class: "k", text: k }), h("div", { class: "v", text: v }), s ? h("div", { class: "s", text: s }) : null);
+    const savings = Math.round(plan.savingsVsRandom * 100);
+    const notes = plan.warnings.map((w) => h("p", { class: "note", text: w }));
+    const d = catalogDate(o.store);
+    notes.push(h("p", { class: "note " + (plan.realShare > 0.5 ? "stale" : ""), text: plan.realShare > 0.005
+      ? "Цены: ≈ " + Math.round(plan.realShare * 100) + " % корзины посчитано по реальным и вашим ценам" + (d ? " (каталог " + plan.storeName + " на " + dmy(d) + ")" : "") + ", остальное — оценка (в чеке помечено «≈»)."
+      : "Для магазина «" + plan.storeName + "» реальных цен пока нет: все суммы оценочные. Впишите цены с ценников на вкладке «Цены»." }));
+    return h("div", { class: "notes" },
+      h("div", { class: "stats" },
+        stat("Итого за " + o.days + " дн. · " + o.people + " чел.", eur(plan.total), o.budget ? "бюджет " + eur(o.budget) : plan.storeName, "main"),
+        stat("На человека в день", eur(plan.perPersonPerDay)),
+        stat("Калории в день", kc(plan.kcalPerPersonPerDay), "на человека"),
+        stat("Дешевле случайного меню", savings > 0 ? savings + " %" : "—", "с теми же ограничениями")),
+      ...notes);
+  }
+
+  function renderMenu(plan) {
+    const byDay = new Map();
+    for (const s of plan.slots) byDay.set(s.day, [...(byDay.get(s.day) || []), s]);
+    const people = plan.options.people;
+    return h("div", { class: "days" }, [...byDay.entries()].map(([day, slots]) => {
+      const kcal = slots.reduce((a, s) => a + s.kcalPerPerson, 0);
+      return h("article", { class: "day" },
+        h("h3", {}, WEEKDAYS[slots[0].weekday], h("small", { text: "день " + (day + 1) + " · " + kc(kcal) + " ккал" })),
+        slots.map((s) => {
+          const r = RECIPES.get(s.recipeId);
+          return h("details", { class: "meal" },
+            h("summary", {}, h("span", { class: "mt", text: MEAL_LABEL[s.meal] }), h("span", { class: "rn", text: s.recipeName }),
+              h("span", { class: "rm", text: s.minutes + " мин · " + s.kcalPerPerson + " ккал на человека" })),
+            h("div", { class: "det" },
+              h("ul", {}, r.ing.map(([pid, q]) => { const p = PRODUCTS.get(pid); return h("li", { text: p.ru + " " + qty((q * people) / r.servings, p.unit) }); })),
+              h("p", { text: r.how }),
+              h("button", { type: "button", class: "link", text: "Не хочу это блюдо", onclick: () => { if (!S.settings.excluded.includes(r.id)) S.settings.excluded.push(r.id); changed(); } })));
+        }));
+    }));
+  }
+
+  function listText(plan) {
+    const lines = ["Wochenkorb · " + plan.storeName + " · " + plan.options.people + " чел. · " + plan.options.days + " дн."];
+    const groups = groupItems(plan.shopping.filter((i) => !i.staple));
+    for (const [cat, items] of groups) {
+      lines.push("", cat);
+      for (const it of items) lines.push("- " + it.name + " (" + it.ru + "): " + it.packs + " × " + qty(it.packSize, it.unit) + " = " + (it.priceSource === "estimate" ? "≈ " : "") + eur(it.cost));
+    }
+    const staples = plan.shopping.filter((i) => i.staple);
+    if (staples.length) { lines.push("", "Проверить дома"); for (const it of staples) lines.push("- " + it.name + " (" + it.ru + "): " + qty(it.needed + it.fromPantry, it.unit)); }
+    lines.push("", "Итого: " + eur(plan.total));
+    return lines.join("\n");
+  }
+
+  function groupItems(items) {
+    const m = new Map();
+    for (const c of CATEGORY_ORDER) m.set(c, []);
+    for (const it of items) { if (!m.has(it.category)) m.set(it.category, []); m.get(it.category).push(it); }
+    return [...m.entries()].filter(([, v]) => v.length);
+  }
+
+  async function copyText(text, host) {
+    try { await navigator.clipboard.writeText(text); return true; } catch { /* запасной путь ниже */ }
+    const ta = h("textarea", { class: "copybox", readonly: true, "aria-label": "Список для копирования" }); ta.value = text;
+    host.replaceChildren(h("p", { class: "hint", text: "Автоматическое копирование недоступно. Выделите текст и скопируйте." }), ta);
+    ta.focus(); ta.select();
+    return false;
+  }
+
+  function renderList(plan) {
+    const buy = plan.shopping.filter((i) => !i.staple);
+    const staples = plan.shopping.filter((i) => i.staple);
+    const done = buy.filter((i) => S.checked[i.productId]).length;
+    const row = (it, price, sub) => {
+      const on = !!S.checked[it.productId];
+      return h("label", { class: "it" + (on ? " done" : "") },
+        h("input", { type: "checkbox", checked: on, onchange: (e) => { if (e.target.checked) S.checked[it.productId] = true; else delete S.checked[it.productId]; Store.save(); renderResults(); } }),
+        h("span", { class: "nm" }, it.name, h("small", { text: sub })),
+        h("span", { class: "pr", text: price }));
+    };
+    const host = h("div");
+    const receipt = h("div", { class: "receipt" },
+      h("div", { class: "rh" }, h("b", { text: "WOCHENKORB" }), h("span", { text: plan.storeName + " · " + new Date().toLocaleDateString("de-DE") }),
+        h("span", { text: plan.options.people + " чел. · " + plan.options.days + " дн." })),
+      groupItems(buy).map(([cat, items]) => [h("h4", { text: cat }),
+        items.map((it) => row(it, (it.priceSource === "estimate" ? "≈ " : "") + eur(it.cost), it.ru + " · " + it.packs + " × " + qty(it.packSize, it.unit) + (it.leftover > 1e-6 ? " · останется " + qty(it.leftover, it.unit) : "")))]),
+      staples.length ? [h("h4", { text: "Проверьте дома" }),
+        staples.map((it) => row(it, "≈ " + eur(it.cost) + (it.priceSource === "estimate" ? " ?" : ""), it.ru + " · нужно " + qty(it.needed + it.fromPantry, it.unit) + ", упаковка " + eur(it.packPrice)))] : null,
+      h("div", { class: "sum" },
+        h("div", { class: "big" }, h("span", { text: "SUMME" }), h("span", { text: eur(plan.total) })),
+        h("div", { class: "mute" }, h("span", { text: "на человека в день" }), h("span", { text: eur(plan.perPersonPerDay) })),
+        h("div", { class: "mute" }, h("span", { text: "из них запасы (доля)" }), h("span", { text: eur(staples.reduce((a, i) => a + i.cost, 0)) }))));
+    return h("div", { class: "receipt-wrap" },
+      h("div", { class: "listhead", style: "margin-bottom:12px" },
+        h("span", { class: "prog", text: "Отмечено " + done + " из " + buy.length }),
+        h("span", { class: "toolbar" },
+          h("button", { type: "button", class: "btn", text: "Скопировать список", onclick: async (e) => { const ok = await copyText(listText(plan), host); if (ok) { e.target.textContent = "Скопировано"; setTimeout(() => (e.target.textContent = "Скопировать список"), 1500); } } }),
+          h("button", { type: "button", class: "btn", text: "Снять отметки", onclick: () => { S.checked = {}; Store.save(); renderResults(); } }))),
+      h("p", { class: "legend", text: "Без значка «≈» цена реальная (из каталога магазина или ваша), с «≈» — оценка. У запасов (масло, специи, мука) сумма — доля от упаковки." }),
+      host, receipt, h("div", { class: "receipt-teeth" }));
+  }
+
+  // ---------- магазины ----------
+  function overrideCount(st) { return priceCount(st); }
+
+  // Одна и та же корзина, посчитанная по ценам каждого магазина. Меню не пересобирается, поэтому сравнение честное.
+  function renderStores() {
+    const plan = planned.plan;
+    const rows = WK.compareStores(plan.options, plan.slots.map((s) => s.recipeId), S.overrides, S.unavailable).sort((a, b) => a.total - b.total);
+    const real = STORES.filter((s) => priceCount(s.id) > 0).map((s) => s.name);
+    const kids = [h("h3", { text: "Эта же корзина в разных магазинах" })];
+    kids.push(h("p", { class: "hint", text: "Меню и количества те же, что на вкладке «Покупки». Считаем, сколько они стоят по ценам каждого магазина." }));
+    kids.push(h("p", { class: "note", text: "Реальные или ваши цены есть только у: " + (real.join(", ") || "—") + ". У остальных магазинов цены оценочные (базовая цена × коэффициент магазина), поэтому их разница не говорит, где реально дешевле. Впишите цены с ценников на вкладке «Цены»." }));
+    const best = rows[0].total; const worst = rows[rows.length - 1].total;
+    kids.push(h("div", { class: "cmp" }, rows.map((r, i) => h("div", { class: "r" + (i === 0 ? " best" : "") },
+      h("span", { class: "n" }, r.name, h("small", { text: overrideCount(r.id) ? "реальных цен: " + overrideCount(r.id) + " из " + INFO.products.length : "по оценке" })),
+      h("span", {}, h("span", { class: "bar", style: "display:block" }, h("i", { style: "width:" + Math.max(8, Math.round((r.total / worst) * 100)) + "%" })),
+        r.missing.length ? h("small", { class: "hint", text: "Нет в наличии: " + r.missing.map((id) => PRODUCTS.get(id).ru).join(", ") + ". Цена учтена по ориентиру." }) : null,
+        r.id !== plan.options.store ? h("button", { type: "button", class: "link", text: "Выбрать этот магазин", onclick: () => { S.settings.store = r.id; changed(); } }) : null),
+      h("span", { class: "v" }, eur(r.total), h("span", { class: "d", text: i === 0 ? "дешевле всех" : "+" + eur(r.total - best) }))))));
+    return h("div", { class: "panel" }, kids);
+  }
+
+  // ---------- цены ----------
+  let priceFilter = "";
+  function parsePrice(t) { const v = Number(String(t).trim().replace(",", ".")); return Number.isFinite(v) && v > 0 && v < 1000 ? Math.round(v * 100) / 100 : NaN; }
+
+  function renderPrices() {
+    const st = S.priceStore;
+    const ov = S.overrides[st] || {};
+    const na = new Set(S.unavailable[st] || []);
+    const q = priceFilter.trim().toLowerCase();
+    const list = INFO.products.filter((p) => !q || (p.name + " " + p.ru).toLowerCase().includes(q));
+    const rows = [];
+    for (const cat of CATEGORY_ORDER) {
+      const items = list.filter((p) => p.category === cat);
+      if (!items.length) continue;
+      rows.push(h("h4", { class: "cat", text: cat }));
+      for (const p of items) {
+        const set = ov[p.id] !== undefined;
+        const rec = priceRec(st, p.id);
+        const ri = liveRec(st, p.id);
+        const tag = set ? h("span", { class: "src user", text: "ваша" })
+          : ri ? (ri.kind === "promo" ? h("span", { class: "src promo", text: "акция до " + dmy(ri.promoUntil) }) : h("span", { class: "src real", text: ri.status === "analog" ? "аналог" : "реальная" }))
+          : h("span", { class: "src est", text: "оценка" });
+        const ignoredText = { expired: "акция закончилась", "not-started": "акция ещё не началась", "no-end-date": "акция без подтверждённого срока не учтена" };
+        const srcLine = rec ? [" · ", (rec.brand ? rec.brand + " " : "") + rec.nameDe + ", " + qty(rec.packSize, rec.unit) + " · ",
+          fmtNum(rec.perUnit) + (rec.unit === "pcs" ? " €/шт." : rec.unit === "g" ? " €/кг" : " €/л") + " · ",
+          rec.url ? h("a", { href: rec.url, target: "_blank", rel: "noopener noreferrer", text: rec.origin }) : rec.origin,
+          " · " + dmy(rec.retrievedAt), rec.promoIgnored ? " · " + ignoredText[rec.promoIgnored] : "", rec.note ? " · " + rec.note : ""] : [];
+        const input = h("input", { type: "text", inputmode: "decimal", id: "pr-" + p.id, "aria-label": "Цена упаковки, " + p.name, placeholder: fmtNum(ri ? ri.price : baseCents(st, p.id)), value: set ? fmtNum(ov[p.id]) : "" });
+        const row = h("div", { class: "prow" + (set ? " set" : "") + (na.has(p.id) ? " na" : "") },
+          h("div", { class: "pn" }, p.name, h("small", {}, tag, p.ru + " · упаковка " + qty(p.packSize, p.unit) + (p.staple ? " · запас" : ""), ...srcLine)),
+          input,
+          h("label", { class: "na", title: "Нет в этом магазине" }, h("input", { type: "checkbox", checked: na.has(p.id), "aria-label": "Нет в магазине: " + p.name, onchange: (e) => {
+            const cur = new Set(S.unavailable[st] || []); e.target.checked ? cur.add(p.id) : cur.delete(p.id);
+            if (cur.size) S.unavailable[st] = [...cur]; else delete S.unavailable[st];
+            row.classList.toggle("na", e.target.checked); changedLight();
+          } })));
+        input.addEventListener("change", () => {
+          const t = input.value.trim();
+          if (t === "") { if (S.overrides[st]) { delete S.overrides[st][p.id]; if (!Object.keys(S.overrides[st]).length) delete S.overrides[st]; } row.classList.remove("bad", "set"); changedLight(); return; }
+          const v = parsePrice(t);
+          if (Number.isNaN(v)) { row.classList.add("bad"); return; }
+          row.classList.remove("bad"); row.classList.add("set"); input.value = fmtNum(v);
+          (S.overrides[st] ??= {})[p.id] = v; changedLight();
+        });
+        rows.push(row);
+      }
+    }
+    const csv = () => Object.entries(S.overrides).flatMap(([s, m]) => Object.entries(m).map(([pid, v]) => s + ";" + pid + ";" + String(v).replace(".", ","))).join("\n");
+    const copyHost = h("div");
+    return h("div", { class: "panel" },
+      h("h3", { text: "Цены в магазинах" }),
+      h("p", { class: "note", text: (storesWithPrices().some((x) => x.id === st)
+        ? STORE.get(st).name + ": метки «реальная», «аналог» и «акция» — цены из официального каталога магазина (дата и ссылка у каждой позиции); «оценка» — приблизительная цена, подтверждённого ценника нет. "
+        : "Для «" + STORE.get(st).name + "» реальных цен пока нет, все числа — оценка (базовая цена × коэффициент магазина), не ценник. ")
+        + "Ваша цена в поле важнее любой другой. Пустое поле значит «берём цену из каталога или оценку»." }),
+      h("div", { class: "toolbar" },
+        h("div", { class: "chips", role: "radiogroup", "aria-label": "Магазин" }, STORES.map((s) => chip("radio", "pstore", s.id, s.name + (overrideCount(s.id) ? " · " + overrideCount(s.id) : ""), s.id === st, () => { S.priceStore = s.id; Store.save(); renderResults(); })))),
+      h("div", { class: "toolbar" },
+        h("input", { type: "text", id: "pfilter", placeholder: "Найти продукт", "aria-label": "Найти продукт", value: priceFilter, oninput: (e) => { priceFilter = e.target.value; const pos = e.target.selectionStart; renderResults(); const f = $("pfilter"); f.focus(); f.setSelectionRange(pos, pos); } }),
+        h("button", { type: "button", class: "btn", text: "Сбросить мои цены", onclick: () => { delete S.overrides[st]; delete S.unavailable[st]; changed(); } }),
+        h("button", { type: "button", class: "btn", text: "Скопировать как CSV", onclick: async (e) => { const ok = await copyText("store;product_id;price\n" + csv(), copyHost); if (ok) { e.target.textContent = "Скопировано"; setTimeout(() => (e.target.textContent = "Скопировать как CSV"), 1500); } } })),
+      copyHost,
+      h("div", { class: "phead" }, h("span", { text: "Продукт" }), h("span", { text: "Цена, €" }), h("span", { text: "Нет" })),
+      h("div", {}, rows.length ? rows : h("p", { class: "hint", text: "Ничего не найдено." })));
+  }
+
+  // ---------- старт ----------
+  async function init() {
+    const local = Store.readLocal();
+    if (local) S = sanitize(local);
+    const hash = location.hash.slice(1);
+    if (TABS.some((t) => t[0] === hash)) tab = hash;
+    buildSettings(); syncSettings(); renderPricePill(); refreshCounts();
+    $("pricepill").addEventListener("click", () => { setTab("prices"); });
+    $("jump").addEventListener("click", () => $("settings").scrollIntoView({ behavior: "smooth", block: "start" }));
+    // Не теряем последнюю правку, если вкладку закрыли раньше, чем сработала задержка записи.
+    const flushNow = () => { clearTimeout(Store.timer); Store.flush(); };
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushNow(); });
+    window.addEventListener("pagehide", flushNow);
+    window.addEventListener("hashchange", () => { const hh = location.hash.slice(1); if (TABS.some((t) => t[0] === hh) && hh !== tab) setTab(hh); });
+
+    renderFooter();
+    renderResults(); // состояние «ожидание»: меню не строится, пока пользователь не нажмёт кнопку
+  }
+  init();
+})();
+</script>
+</body>
+</html>

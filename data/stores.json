@@ -1,0 +1,67 @@
+[
+ {
+  "id": "aldi_nord",
+  "name": "Aldi Nord",
+  "chain": "Aldi Nord",
+  "region": "nord",
+  "kind": "discounter",
+  "priceFactor": 1.0
+ },
+ {
+  "id": "lidl",
+  "name": "Lidl",
+  "chain": "Lidl",
+  "region": "national",
+  "kind": "discounter",
+  "priceFactor": 1.0
+ },
+ {
+  "id": "netto",
+  "name": "Netto Marken-Discount",
+  "chain": "Netto Marken-Discount",
+  "region": "national",
+  "kind": "discounter",
+  "priceFactor": 1.02
+ },
+ {
+  "id": "penny",
+  "name": "Penny",
+  "chain": "Penny",
+  "region": "national",
+  "kind": "discounter",
+  "priceFactor": 1.04
+ },
+ {
+  "id": "kaufland",
+  "name": "Kaufland",
+  "chain": "Kaufland",
+  "region": "national",
+  "kind": "supermarket",
+  "priceFactor": 1.06
+ },
+ {
+  "id": "rewe",
+  "name": "REWE",
+  "chain": "REWE",
+  "region": "national",
+  "kind": "supermarket",
+  "priceFactor": 1.2
+ },
+ {
+  "id": "edeka",
+  "name": "EDEKA",
+  "chain": "EDEKA",
+  "region": "national",
+  "kind": "supermarket",
+  "priceFactor": 1.18
+ },
+ {
+  "id": "aldi_sued",
+  "name": "Aldi Süd",
+  "chain": "Aldi Süd",
+  "region": "sued",
+  "kind": "discounter",
+  "priceFactor": 1.0,
+  "note": "Другая сеть (юг Германии), для Вупперталя не подходит. Оставлена только как источник уже собранных реальных цен."
+ }
+]

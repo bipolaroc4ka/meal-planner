@@ -1,0 +1,6 @@
+{
+  "asOf": "2026-12",
+  "note": "Базовые цены в products.json — ориентировочные (уровень дискаунтера, Eigenmarke). Цена в магазине = базовая × priceFactor из stores.json. Реальные цены вносите в overrides (store -> product -> цена за упаковку) или через команду import-prices. Продукты, которых нет в магазине, — в unavailable.",
+  "overrides": {},
+  "unavailable": {}
+}
